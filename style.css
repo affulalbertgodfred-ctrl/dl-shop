@@ -43,9 +43,8 @@ header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:#fff;borde
 .camera-price,.product-price{font-size:23px!important;font-weight:900;color:#b18b18!important;margin:16px 0 4px}
 .camera-availability{display:inline-block;margin:3px 0 8px;padding:4px 10px;background:#e8f7ed;color:#218739;border-radius:3px;font-size:11px;font-weight:800}
 
-/* ========================================
-   PREMIUM WHATSAPP BUTTON
-======================================== */
+/* PREMIUM WHATSAPP BUTTON */
+
 .whatsapp-button,
 .product-whatsapp,
 .camera-info .whatsapp-button,

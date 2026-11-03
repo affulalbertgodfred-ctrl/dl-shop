@@ -34,9 +34,12 @@ section { scroll-margin-top: 82px; }
   .product-placeholder { min-height:240px; }
 }
 @keyframes menuIn { from {opacity:0; transform:translateY(-8px)} to {opacity:1; transform:translateY(0)} }
-</style><link href="style.css" rel="stylesheet"/>
+</style>
 <style>
 /* DL SHOP IMAGE + WHATSAPP FINAL POLISH */
+.camera-container { align-items:stretch; }
+.camera-card { min-width:0; }
+.camera-info { flex:1; }
 .camera-gallery { width:100%; }
 .camera-gallery .main-camera-image { width:100%; height:280px; object-fit:contain; display:block; background:#fff; }
 .camera-thumbnails { display:flex; gap:10px; padding:12px 0 4px; overflow-x:auto; }
@@ -440,7 +443,14 @@ section { scroll-margin-top: 82px; }
 </div>
 </div>
 <div class="camera-card">
-<div class="camera-gallery"><div class="product-placeholder">Photos coming soon</div></div>
+<div class="camera-gallery">
+<img alt="Sony α7 IV" class="main-camera-image" src="images/a7iv-1.jpeg"/>
+<div class="camera-thumbnails">
+<img alt="Sony α7 IV rear view" class="camera-thumbnail active" onclick="changePicture(this)" src="images/a7iv-1.jpeg"/>
+<img alt="Sony α7 IV top view" class="camera-thumbnail" onclick="changePicture(this)" src="images/a7iv-2.jpeg"/>
+<img alt="Sony α7 IV front view" class="camera-thumbnail" onclick="changePicture(this)" src="images/a7iv-3.jpeg"/>
+</div>
+</div>
 <div class="camera-info">
 <p class="product-card-tag">SONY MIRRORLESS</p>
 <h3>Sony α7 IV</h3>
@@ -488,7 +498,14 @@ section { scroll-margin-top: 82px; }
 </div>
 <div class="camera-container" id="lens-container">
 <div class="camera-card">
-<div class="camera-gallery"><div class="product-placeholder">Photos coming soon</div></div>
+<div class="camera-gallery">
+<img alt="Canon 50mm f/1.8 prime lens" class="main-camera-image" src="images/50mm-1.jpeg"/>
+<div class="camera-thumbnails">
+<img alt="Canon 50mm lens with box" class="camera-thumbnail active" onclick="changePicture(this)" src="images/50mm-1.jpeg"/>
+<img alt="Canon 50mm lens front view" class="camera-thumbnail" onclick="changePicture(this)" src="images/50mm-2.jpeg"/>
+<img alt="Canon 50mm lens side view" class="camera-thumbnail" onclick="changePicture(this)" src="images/50mm-3.jpeg"/>
+</div>
+</div>
 <div class="camera-info">
 <p class="product-card-tag">PRIME LENS</p>
 <h3>50mm f/1.8 Prime Lens</h3>

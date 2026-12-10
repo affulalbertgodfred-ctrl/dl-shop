@@ -1602,3 +1602,64 @@ body.auth-open {
     height: 15px;
   }
 }
+
+
+
+/* DL SHOP PREMIUM DARK HEADER */
+.site-header {
+  background: #101B1B;
+  border-bottom: 1px solid #263535;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* Keep the logo centred; make its DL lettering visible on the dark header. */
+.wordmark-dl {
+  color: #FFFFFF;
+}
+
+/* Header controls */
+.menu-button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.menu-button:hover {
+  background: #1B2A29;
+}
+
+.cart-button {
+  color: #FFFFFF;
+}
+
+.account-button {
+  background: transparent;
+  border-color: #A8F542;
+  color: #FFFFFF;
+}
+
+.account-button:hover {
+  background: #1B2A29;
+  border-color: #A8F542;
+}
+
+.create-account-button {
+  background: #A8F542;
+  border-color: #A8F542;
+  color: #171717;
+}
+
+.create-account-button:hover {
+  background: #91DA31;
+  border-color: #91DA31;
+}
+
+.contact-shortcut {
+  background: transparent;
+  border-color: #A8F542;
+  color: #FFFFFF;
+}
+
+.contact-shortcut:hover {
+  background: #1B2A29;
+}

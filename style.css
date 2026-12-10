@@ -1460,3 +1460,114 @@ body.auth-open {
     gap: 13px;
   }
 }
+/* =========================
+   FINAL MOBILE HEADER LAYOUT
+   Row 1: menu | centred logo | cart
+   Row 2: Sign In | Create Account | Get in Touch
+   ========================= */
+@media (max-width: 720px) {
+  .header-inner {
+    min-height: 112px;
+    padding: 9px 12px 10px;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-rows: 42px 40px;
+    column-gap: 8px;
+    row-gap: 7px;
+    align-items: center;
+  }
+
+  .menu-button {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo.wordmark {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .header-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .header-actions .account-button {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: none;
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 9px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .header-actions .search-shortcut {
+    display: none;
+  }
+
+  .header-actions .cart-button {
+    position: absolute;
+    top: 11px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .header-actions .cart-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  /* Keep the existing Get in Touch button and WhatsApp styling. */
+  .header-actions .contact-shortcut {
+    display: inline-flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .header-actions .whatsapp-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-inner {
+    padding-inline: 8px;
+    column-gap: 5px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-actions .account-button {
+    padding-inline: 7px;
+    font-size: 8px;
+  }
+
+  .header-actions .contact-shortcut {
+    padding-inline: 7px;
+    font-size: 8px;
+  }
+}

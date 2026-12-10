@@ -1460,20 +1460,29 @@ body.auth-open {
     gap: 13px;
   }
 }
-/* =========================
-   FINAL MOBILE HEADER LAYOUT
-   Row 1: menu | centred logo | cart
-   Row 2: Sign In | Create Account | Get in Touch
-   ========================= */
+
+
+/* ==================================================
+   DL SHOP MOBILE HEADER FIX
+   Row 1: menu / centred logo / cart
+   Row 2: Sign In / Create Account / Get in Touch
+   The existing Get in Touch link and wording stay intact.
+================================================== */
+
 @media (max-width: 720px) {
   .header-inner {
-    min-height: 112px;
-    padding: 9px 12px 10px;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
-    grid-template-rows: 42px 40px;
-    column-gap: 8px;
-    row-gap: 7px;
+    min-height: 0;
+    padding: 9px 12px 11px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 40px 38px;
+    column-gap: 7px;
+    row-gap: 8px;
     align-items: center;
+  }
+
+  .header-actions {
+    display: contents;
   }
 
   .menu-button {
@@ -1490,64 +1499,74 @@ body.auth-open {
     justify-self: center;
   }
 
-  .header-actions {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 0;
+  .logo.wordmark .wordmark-text {
+    font-size: 22px;
+    letter-spacing: -1.3px;
   }
 
-  .header-actions .account-button {
-    flex: 0 1 auto;
+  .logo.wordmark .wordmark-camera {
+    width: 28px;
+  }
+
+  .cart-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: 38px;
+    height: 38px;
+  }
+
+  .cart-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  #signInButton {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #createAccountButton {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .contact-shortcut {
+    grid-column: 3;
+    grid-row: 2;
+    display: inline-flex;
+    width: 100%;
     min-width: 0;
+    min-height: 36px;
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .account-button {
+    width: 100%;
     max-width: none;
-    min-height: 34px;
-    padding: 6px 10px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 4px;
     font-size: 9px;
     line-height: 1.15;
     white-space: nowrap;
   }
 
-  .header-actions .search-shortcut {
+  .search-shortcut {
     display: none;
   }
 
-  .header-actions .cart-button {
-    position: absolute;
-    top: 11px;
-    right: 12px;
-    width: 38px;
-    height: 38px;
-    grid-column: auto;
-    grid-row: auto;
-  }
-
-  .header-actions .cart-icon {
-    width: 25px;
-    height: 25px;
-  }
-
-  /* Keep the existing Get in Touch button and WhatsApp styling. */
-  .header-actions .contact-shortcut {
-    display: inline-flex;
-    flex: 0 1 auto;
-    min-width: 0;
-    min-height: 34px;
-    padding: 0 10px;
-    gap: 5px;
-    font-size: 9px;
-    white-space: nowrap;
-  }
-
-  .header-actions .whatsapp-icon {
-    width: 17px;
-    height: 17px;
+  .whatsapp-icon {
     flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+  }
+
+  .main-nav {
+    left: 0;
+    width: min(280px, 85vw);
   }
 }
 
@@ -1557,17 +1576,27 @@ body.auth-open {
     column-gap: 5px;
   }
 
-  .header-actions {
-    gap: 5px;
+  .logo.wordmark .wordmark-text {
+    font-size: 20px;
   }
 
-  .header-actions .account-button {
-    padding-inline: 7px;
-    font-size: 8px;
+  .logo.wordmark .wordmark-camera {
+    width: 25px;
   }
 
-  .header-actions .contact-shortcut {
-    padding-inline: 7px;
+  .account-button {
     font-size: 8px;
+    padding-inline: 2px;
+  }
+
+  .contact-shortcut {
+    font-size: 8px;
+    padding-inline: 2px;
+    gap: 3px;
+  }
+
+  .whatsapp-icon {
+    width: 15px;
+    height: 15px;
   }
 }

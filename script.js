@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase-config.js";
 
 // ==========================================
@@ -270,7 +271,6 @@ async function loadProducts() {
     if (productsError) throw productsError;
 
     const activeProducts = productRows || [];
-
     let imageRows = [];
 
     if (activeProducts.length) {
@@ -348,25 +348,38 @@ async function loadProducts() {
 
 function displayProducts(items) {
   el.productGrid.innerHTML = "";
+
   el.productCount.textContent =
     `${items.length} product${items.length === 1 ? "" : "s"} found`;
+
   el.emptyMessage.hidden = items.length !== 0;
 
   if (!items.length) return;
 
-  // Keep the original sort order within each category, but display
-  // Cameras and Lenses in clearly separated sections.
   const groups = [
-    { key: "camera", title: "Cameras", subtitle: "Find the right camera for your next shot." },
-    { key: "lens", title: "Lenses", subtitle: "Explore lenses to bring your creative vision to life." }
+    {
+      key: "camera",
+      title: "Digital Cameras",
+      subtitle: "Find the right camera for your next shot."
+    },
+    {
+      key: "lens",
+      title: "Lenses",
+      subtitle: "Explore lenses to bring your creative vision to life."
+    }
   ];
 
   const groupedItems = new Map();
-  for (const group of groups) groupedItems.set(group.key, []);
+
+  for (const group of groups) {
+    groupedItems.set(group.key, []);
+  }
 
   const otherItems = [];
+
   items.forEach(product => {
     const category = normaliseCategory(product.category);
+
     if (groupedItems.has(category)) {
       groupedItems.get(category).push(product);
     } else {
@@ -378,14 +391,14 @@ function displayProducts(items) {
     ...groups
       .filter(group => groupedItems.get(group.key).length)
       .map(group => ({
-        title: group.title,
-        subtitle: group.subtitle,
+        ...group,
         items: groupedItems.get(group.key)
       }))
   ];
 
   if (otherItems.length) {
     sections.push({
+      key: "other",
       title: "Other Products",
       subtitle: "More equipment from DL SHOP.",
       items: otherItems
@@ -393,21 +406,31 @@ function displayProducts(items) {
   }
 
   sections.forEach(section => {
-    const sectionElement = document.createElement("section");
+    const sectionElement =
+      document.createElement("section");
+
     sectionElement.className = "catalogue-section";
-    sectionElement.id = section.key === "camera" ? "camera-section" :
-      section.key === "lens" ? "lens-section" : "other-products-section";
+
+    sectionElement.id =
+      section.key === "camera"
+        ? "camera-section"
+        : section.key === "lens"
+          ? "lens-section"
+          : "other-products-section";
 
     const heading = document.createElement("div");
     heading.className = "catalogue-section-heading";
+
     heading.innerHTML = `
       <div>
         <span class="eyebrow">DL SHOP COLLECTION</span>
         <h3>${escapeHTML(section.title)}</h3>
         <p>${escapeHTML(section.subtitle)}</p>
       </div>
+
       <span class="catalogue-section-count">
-        ${section.items.length} item${section.items.length === 1 ? "" : "s"}
+        ${section.items.length}
+        item${section.items.length === 1 ? "" : "s"}
       </span>
     `;
 
@@ -422,7 +445,10 @@ function displayProducts(items) {
       card.className = "product-card";
 
       const available = stockOf(product) > 0;
-      const description = String(product.description || "");
+
+      const description =
+        String(product.description || "");
+
       const shortDescription =
         description.length > 95
           ? `${description.slice(0, 95)}...`
@@ -444,7 +470,7 @@ function displayProducts(items) {
 
       card.innerHTML = `
         <div
-          class="product-image"
+          class="product-media"
           data-view-product="${escapeHTML(product.id)}"
         >
           ${imageMarkup}
@@ -455,7 +481,9 @@ function displayProducts(items) {
             ${escapeHTML(product.category || "Product")}
           </span>
 
-          <h3>${escapeHTML(product.name || "Unnamed product")}</h3>
+          <h3>
+            ${escapeHTML(product.name || "Unnamed product")}
+          </h3>
 
           <p class="product-description">
             ${escapeHTML(shortDescription)}
@@ -479,12 +507,17 @@ function displayProducts(items) {
         </div>
       `;
 
-      const image = card.querySelector(".product-image img");
+      const image =
+        card.querySelector(".product-media img");
+
       if (image) {
         image.addEventListener("error", () => {
-          const placeholder = document.createElement("span");
+          const placeholder =
+            document.createElement("span");
+
           placeholder.className = "image-placeholder";
           placeholder.textContent = "Image unavailable";
+
           image.replaceWith(placeholder);
         }, { once: true });
       }
@@ -494,12 +527,16 @@ function displayProducts(items) {
   });
 }
 
-// Add the section layout without changing the existing stylesheet or HTML.
+// ==========================================
+// CATALOGUE STYLES
+// ==========================================
+
 function injectCatalogueStyles() {
   if (document.getElementById("dlCatalogueStyles")) return;
 
   const style = document.createElement("style");
   style.id = "dlCatalogueStyles";
+
   style.textContent = `
     #productGrid {
       display: flex;
@@ -630,6 +667,7 @@ function injectCatalogueStyles() {
       }
     }
   `;
+
   document.head.appendChild(style);
 }
 
@@ -752,7 +790,6 @@ function addToCart(productId) {
       alert(
         "You have reached the available stock quantity."
       );
-
       return;
     }
 
@@ -808,10 +845,8 @@ function renderCart() {
   } else {
     el.cartItems.innerHTML = cart.map(item => `
       <div class="cart-item">
-
         <div>
           <h4>${escapeHTML(item.name)}</h4>
-
           <p>
             ${item.quantity} × ${formatPrice(item.price)}
           </p>
@@ -823,14 +858,12 @@ function renderCart() {
         >
           Remove
         </button>
-
       </div>
     `).join("");
   }
 
   saveCart();
 }
-
 // ==========================================
 // CART OPEN AND CLOSE
 // ==========================================
@@ -1037,6 +1070,10 @@ function attachEvents() {
     }
   });
 
+  // ==========================================
+  // WHATSAPP CHECKOUT
+  // ==========================================
+
   el.checkoutButton.addEventListener("click", () => {
     if (!cart.length) return;
 
@@ -1047,7 +1084,11 @@ function attachEvents() {
 
     const orderLines = cart.map((item, index) => {
       const subtotal = item.price * item.quantity;
-      return `${index + 1}. ${item.name}\n   Quantity: ${item.quantity}\n   Unit price: ${formatPrice(item.price)}\n   Subtotal: ${formatPrice(subtotal)}`;
+
+      return `${index + 1}. ${item.name}
+   Quantity: ${item.quantity}
+   Unit price: ${formatPrice(item.price)}
+   Subtotal: ${formatPrice(subtotal)}`;
     });
 
     const message = [
@@ -1066,8 +1107,12 @@ function attachEvents() {
     const whatsappUrl =
       `https://wa.me/233559426223?text=${encodeURIComponent(message)}`;
 
-    // Keep the cart saved on the website until the customer confirms the order.
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    // Keep the cart saved until the customer confirms the order.
+    window.open(
+      whatsappUrl,
+      "_blank",
+      "noopener,noreferrer"
+    );
   });
 }
 
@@ -1092,3 +1137,4 @@ async function initialiseStorefront() {
 }
 
 initialiseStorefront();
+

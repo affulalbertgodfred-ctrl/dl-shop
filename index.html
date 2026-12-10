@@ -3,271 +3,466 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop quality cameras and lenses at DL SHOP, Adenta, Ghana.">
-  <title>DL SHOP | Cameras & Lenses</title>
+  <meta name="description" content="Shop quality digital cameras and lenses at DL SHOP, Adenta, Ghana.">
+  <title>DL SHOP | Digital Cameras & Lenses</title>
+
   <link rel="stylesheet" href="style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
+  <!-- HEADER -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#home" class="logo" aria-label="DL SHOP home">
-        <img src="Modern DL Camera Shop Logo.png" alt="DL SHOP Logo">
+
+      <!-- MENU: FAR LEFT -->
+      <button
+        class="menu-button"
+        id="menuButton"
+        type="button"
+        aria-label="Open navigation"
+      >
+        ☰
+      </button>
+
+      <!-- CENTRED DL SHOP WORDMARK -->
+      <a href="#products" class="logo wordmark" aria-label="DL SHOP home">
+        <span class="wordmark-text wordmark-dl">DL</span>
+
+        <svg class="wordmark-camera" viewBox="0 0 64 52" aria-hidden="true">
+          <path d="M8 14h11l4-7h17l4 7h7a7 7 0 0 1 7 7v22a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V21a7 7 0 0 1 2-7Z" fill="#171717"/>
+          <path d="M23 14h17" stroke="#A8F542" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="31" r="12" fill="#A8F542"/>
+          <circle cx="33" cy="31" r="8" fill="#171717"/>
+          <circle cx="33" cy="31" r="4" fill="#A8F542"/>
+          <circle cx="49" cy="21" r="2.5" fill="#A8F542"/>
+        </svg>
+
+        <span class="wordmark-text wordmark-shop">SHOP</span>
       </a>
+
+      <!-- NAVIGATION -->
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#camera-section">Cameras</a>
+        <a href="#products">Home</a>
+        <a href="#camera-section">Digital Cameras</a>
         <a href="#lens-section">Lenses</a>
-        <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <!-- HEADER ACTIONS -->
       <div class="header-actions">
-        <a class="search-shortcut" href="#products" aria-label="Search products">⌕</a>
-        <button class="cart-button" id="cartButton" type="button" aria-label="Open shopping cart">
+
+        <button class="account-button" id="signInButton" type="button">
+          Sign In
+        </button>
+
+        <button class="account-button create-account-button" id="createAccountButton" type="button">
+          Create Account
+        </button>
+
+        <a class="search-shortcut" href="#products" aria-label="Search products">
+          ⌕
+        </a>
+
+        <button
+          class="cart-button"
+          id="cartButton"
+          type="button"
+          aria-label="Open shopping cart"
+        >
           <svg class="cart-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M3 5h3l3.2 15.1a2.5 2.5 0 0 0 2.45 2h12.1a2.5 2.5 0 0 0 2.42-1.87L29 10H8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M11 12h15M12 16h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+            <path d="M3 5h3l3.2 15.1a2.5 2.5 0 0 0 2.45 2h12.1a2.5 2.5 0 0 0 2.42-1.87L29 10H8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
             <circle cx="12.5" cy="26.5" r="2" fill="currentColor"/>
             <circle cx="24" cy="26.5" r="2" fill="currentColor"/>
           </svg>
+
           <span id="cartCount">0</span>
         </button>
-        <a class="contact-shortcut" href="https://wa.me/233559426223" target="_blank" rel="noopener noreferrer">
-          <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 3.2A12.4 12.4 0 0 0 5.3 21.9L3.7 28l6.3-1.6A12.4 12.4 0 1 0 16 3.2Z" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 9.5c-.4-.9-.8-.9-1.2-.9h-1c-.4 0-1 .2-1.4.8-.5.6-1.8 1.8-1.8 4.3s1.8 5 2.1 5.4c.3.3 3.5 5.6 8.7 7.6 4.3 1.7 5.2 1.3 6.1 1.2.9-.1 2.9-1.2 3.3-2.4.4-1.2.4-2.2.3-2.4-.1-.2-.4-.3-.9-.6l-3.1-1.5c-.4-.2-.8-.3-1.1.3-.3.5-1.2 1.5-1.5 1.8-.3.3-.6.4-1.1.1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.7-2.6-3.2-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.3-.3.4-.5.5-.9.2-.4.1-.7 0-.9L12 9.5Z" fill="currentColor" transform="translate(4 0) scale(.78)"/>
+
+        <a
+          class="contact-shortcut"
+          href="https://wa.me/233559426223"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            class="whatsapp-icon"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 3.5a12.3 12.3 0 0 0-10.6 18.5L4 28l6.2-1.6A12.3 12.3 0 1 0 16 3.5Z"
+              fill="none"
+              stroke="#25D366"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11.2 9.8c-.5 0-1.1.6-1.3 1.1-.3.6-.4 1.3-.2 2 .5 2.7 3.6 6.3 7.2 7.7 1.2.5 2.4.7 3.4.2.7-.3 1.3-1.1 1.4-1.8.1-.5-.1-.7-.5-.9l-2.2-1c-.4-.2-.7-.1-1 .3l-.9 1c-1.5-.6-2.7-1.8-3.4-3.2l.8-.9c.3-.3.4-.6.2-1l-.9-2.2c-.2-.7-.8-1.3-1.6-1.3Z"
+              fill="#25D366"
+            />
           </svg>
           <span>Get in Touch</span>
         </a>
-        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation">☰</button>
+
       </div>
     </div>
   </header>
 
+
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">WELCOME TO DL SHOP</span>
-        <h1>Capture every moment. <span>Tell your story.</span></h1>
-        <p>Discover quality cameras and lenses for photographers, videographers and content creators.</p>
-        <div class="hero-actions">
-          <a href="#camera-section" class="primary-button">
-            <svg class="hero-button-icon bag-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 8h14l1 13H4L5 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>Shop Cameras</span>
-          </a>
-          <a href="#lens-section" class="secondary-button">
-            <svg class="hero-button-icon aperture-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
-              <circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-              <path d="m10.1 3.2 4.2 5.1 6.5.1M20.2 14.7l-6.1-.2-3.4 5.6M5.1 19.2l1.8-6-4-5.1M3 8.1l6.1.1 3.2-5.8M14.8 20.8l-1.9-6 4-5.1M7.1 4.5l3.2 5.2-3.4 5.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Shop Lenses</span>
-          </a>
-        </div>
-        <div class="hero-details">
-          <span>Quality Cameras</span><span>•</span><span>Professional Lenses</span><span>•</span><span>Trusted Service</span>
-        </div>
-      </div>
-      <div class="hero-visual" role="img" aria-label="Illustration of a professional camera and camera lens">
-        <svg class="hero-camera-art" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="cameraBody" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#44484b"/>
-              <stop offset=".48" stop-color="#171a1d"/>
-              <stop offset="1" stop-color="#050607"/>
-            </linearGradient>
-            <linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#a8d8c7"/>
-              <stop offset=".28" stop-color="#253c43"/>
-              <stop offset=".58" stop-color="#10191f"/>
-              <stop offset=".82" stop-color="#5c765b"/>
-              <stop offset="1" stop-color="#0a1014"/>
-            </linearGradient>
-            <linearGradient id="lensBarrel" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#555b5e"/>
-              <stop offset=".2" stop-color="#171a1c"/>
-              <stop offset=".8" stop-color="#090b0c"/>
-              <stop offset="1" stop-color="#34383a"/>
-            </linearGradient>
-            <filter id="cameraShadow" x="-20%" y="-20%" width="140%" height="150%">
-              <feGaussianBlur stdDeviation="13"/>
-            </filter>
-          </defs>
 
-          <!-- soft floor shadow -->
-          <ellipse cx="385" cy="454" rx="300" ry="28" fill="#000" opacity=".15" filter="url(#cameraShadow)"/>
-
-          <!-- spare lens behind the camera -->
-          <g transform="translate(565 180) rotate(7)">
-            <rect x="0" y="20" width="125" height="220" rx="25" fill="url(#lensBarrel)"/>
-            <rect x="8" y="42" width="109" height="16" rx="5" fill="#777d7f" opacity=".45"/>
-            <rect x="8" y="78" width="109" height="11" rx="4" fill="#050607"/>
-            <rect x="8" y="95" width="109" height="17" rx="4" fill="#383d40"/>
-            <rect x="8" y="155" width="109" height="12" rx="4" fill="#050607"/>
-            <rect x="8" y="177" width="109" height="18" rx="4" fill="#42484b"/>
-            <ellipse cx="62" cy="22" rx="62" ry="18" fill="#1b1e20"/>
-            <ellipse cx="62" cy="22" rx="48" ry="12" fill="#080a0b"/>
-            <ellipse cx="62" cy="22" rx="34" ry="8" fill="#252a2d"/>
-          </g>
-
-          <!-- camera body -->
-          <path d="M92 176 Q100 145 135 140 L222 140 L253 104 Q263 91 282 91 L391 91 Q410 91 422 107 L450 141 L566 141 Q605 143 615 179 L636 357 Q638 388 605 397 L124 397 Q91 393 91 361 Z" fill="url(#cameraBody)" stroke="#080a0b" stroke-width="7"/>
-          <path d="M250 105 Q262 73 294 73 L382 73 Q414 75 425 108 L434 143 L239 143 Z" fill="#24292c" stroke="#080a0b" stroke-width="7"/>
-          <path d="M282 83 Q294 65 315 65 L362 65 Q384 67 393 86 L398 99 L276 99 Z" fill="#101315"/>
-          <rect x="456" y="155" width="95" height="19" rx="7" fill="#555b5e" opacity=".6"/>
-          <rect x="113" y="183" width="24" height="110" rx="9" fill="#080a0b"/>
-          <path d="M145 156 Q170 151 189 162 L201 206 L179 221 L146 211 Z" fill="#2b3033"/>
-          <circle cx="188" cy="179" r="19" fill="#080a0b" stroke="#686e70" stroke-width="5"/>
-          <circle cx="188" cy="179" r="8" fill="#343a3d"/>
-          <rect x="463" y="181" width="84" height="52" rx="7" fill="#090b0c" stroke="#555b5e" stroke-width="3"/>
-          <text x="505" y="202" text-anchor="middle" fill="#f1f1f1" font-size="17" font-family="Arial,sans-serif" font-weight="700">EOS</text>
-          <text x="505" y="222" text-anchor="middle" fill="#d9d9d9" font-size="15" font-family="Arial,sans-serif">R6</text>
-          <circle cx="566" cy="166" r="9" fill="#0b0d0e" stroke="#858b8d" stroke-width="3"/>
-          <rect x="300" y="116" width="74" height="12" rx="5" fill="#090b0c"/>
-          <rect x="311" y="109" width="51" height="8" rx="3" fill="#72797b"/>
-
-          <!-- main lens mount and barrel -->
-          <path d="M216 234 Q224 207 253 202 L450 202 Q479 207 487 235 L510 356 Q514 389 480 405 L239 405 Q204 391 208 356 Z" fill="url(#lensBarrel)" stroke="#050607" stroke-width="8"/>
-          <path d="M228 247 Q238 222 264 219 L438 219 Q464 222 474 247 L486 353 Q490 381 463 389 L255 389 Q226 381 228 353 Z" fill="#171b1d" stroke="#73797b" stroke-width="4"/>
-          <ellipse cx="357" cy="300" rx="132" ry="125" fill="#07090a" stroke="#444a4d" stroke-width="13"/>
-          <ellipse cx="357" cy="300" rx="111" ry="105" fill="#202629" stroke="#858b8d" stroke-width="5"/>
-          <ellipse cx="357" cy="300" rx="93" ry="88" fill="url(#lensGlass)" stroke="#080b0d" stroke-width="12"/>
-          <ellipse cx="357" cy="300" rx="69" ry="66" fill="#10191e" stroke="#64716e" stroke-width="5"/>
-          <ellipse cx="357" cy="300" rx="47" ry="45" fill="#080d11" stroke="#a0b6a8" stroke-width="3"/>
-          <ellipse cx="341" cy="280" rx="23" ry="18" fill="#b4d7c7" opacity=".22"/>
-          <circle cx="357" cy="300" r="16" fill="#030506"/>
-          <path d="M283 236 Q354 205 427 242" fill="none" stroke="#d5d9d7" stroke-width="3" opacity=".35"/>
-          <text x="357" y="220" text-anchor="middle" fill="#d4d7d6" font-size="10" font-family="Arial,sans-serif" letter-spacing="2">24-70mm LENS</text>
-          <text x="357" y="385" text-anchor="middle" fill="#c6ccca" font-size="9" font-family="Arial,sans-serif" letter-spacing="2">IMAGE STABILIZER</text>
-
-          <!-- top controls -->
-          <circle cx="441" cy="128" r="15" fill="#111416" stroke="#7b8284" stroke-width="4"/>
-          <circle cx="441" cy="128" r="5" fill="#737a7c"/>
-          <rect x="204" y="143" width="46" height="13" rx="5" fill="#0a0c0d"/>
-          <rect x="212" y="139" width="28" height="7" rx="3" fill="#747a7c"/>
-          <path d="M112 323 L128 323 L134 360 L115 360 Z" fill="#555b5d" opacity=".65"/>
-          <text x="160" y="376" fill="#c5c9c8" font-size="12" font-family="Arial,sans-serif" font-weight="700" letter-spacing="2">DL SHOP</text>
-        </svg>
-      </div>
-    </section>
-
+    <!-- PRODUCT CATALOGUE COMES FIRST -->
     <section class="shop-section" id="products">
+
       <div class="section-heading">
         <div>
           <span class="eyebrow">OUR COLLECTION</span>
-          <h2>Find your next camera</h2>
-          <p>Explore cameras and lenses selected for your creative work.</p>
+          <h2>Explore Our Collection</h2>
+          <p>Find the right equipment for your creative work.</p>
         </div>
       </div>
+
+      <!-- SEARCH AND FILTER -->
       <div class="shop-toolbar">
+
         <div class="search-box">
-          <input type="search" id="productSearch" placeholder="Search cameras and lenses..." aria-label="Search products">
+          <input
+            type="search"
+            id="productSearch"
+            placeholder="Search cameras and lenses..."
+            aria-label="Search products"
+          >
         </div>
+
         <div class="filter-controls">
+
           <select id="categoryFilter" aria-label="Filter by category">
             <option value="all">All Products</option>
-            <option value="camera">Cameras</option>
+            <option value="camera">Digital Cameras</option>
             <option value="lens">Lenses</option>
           </select>
+
           <select id="sortProducts" aria-label="Sort products">
             <option value="default">Featured</option>
             <option value="price-low">Price: Low to High</option>
             <option value="price-high">Price: High to Low</option>
             <option value="name">Name: A to Z</option>
           </select>
+
         </div>
       </div>
-      <div class="product-count" id="productCount">Loading products...</div>
-      <div class="product-grid" id="productGrid"><div class="loading-message">Loading our collection...</div></div>
-      <div class="empty-message" id="emptyMessage" hidden><h3>No products found</h3><p>Try another search or category.</p></div>
+
+      <div class="product-count" id="productCount">
+        Loading products...
+      </div>
+
+      <!-- PRODUCTS ARE LOADED FROM SUPABASE -->
+      <div class="product-grid" id="productGrid">
+        <div class="loading-message">Loading our collection...</div>
+      </div>
+
+      <div class="empty-message" id="emptyMessage" hidden>
+        <h3>No products found</h3>
+        <p>Try another search or category.</p>
+      </div>
+
     </section>
 
+
+    <!-- HERO CONTENT NOW APPEARS AFTER PRODUCTS -->
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <span class="eyebrow">WELCOME TO DL SHOP</span>
+
+        <h1>
+          Capture every moment.
+          <span>Tell your story.</span>
+        </h1>
+
+        <p>
+          Discover quality digital cameras and lenses for photographers,
+          videographers and content creators.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#camera-section" class="primary-button">
+            <span>Shop Digital Cameras</span>
+          </a>
+
+          <a href="#lens-section" class="secondary-button">
+            <span>Shop Lenses</span>
+          </a>
+
+        </div>
+
+        <div class="hero-details">
+          <span>Quality Cameras</span>
+          <span>•</span>
+          <span>Professional Lenses</span>
+          <span>•</span>
+          <span>Trusted Service</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BENEFITS -->
     <section class="benefits-section" aria-label="Why shop with DL SHOP">
+
       <article class="benefit">
+
         <span class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
             <path d="M8 16.5h8l3-4h10l3 4h8a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-17a3 3 0 0 1 3-3Z"/>
             <circle cx="24" cy="27" r="8"/>
             <circle cx="24" cy="27" r="3"/>
-            <path d="M35 21h.01"/>
           </svg>
         </span>
+
         <span class="benefit-kicker">BUILT FOR CREATORS</span>
         <h3>Quality Equipment</h3>
-        <p>Explore carefully selected cameras and lenses for your creative journey.</p>
+        <p>
+          Explore carefully selected cameras and lenses for your creative journey.
+        </p>
+
       </article>
 
+
       <article class="benefit">
+
         <span class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
             <path d="M8 25v-4a16 16 0 0 1 32 0v4"/>
             <path d="M8 24h5a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2a4 4 0 0 1-4-4v-6a3 3 0 0 1 3-3ZM40 24h-5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2a4 4 0 0 0 4-4v-6a3 3 0 0 0-3-3Z"/>
-            <path d="M35 37c-2 4-6 5-11 5h-3"/>
-            <path d="M18 42h5"/>
           </svg>
         </span>
+
         <span class="benefit-kicker">HERE WHEN YOU NEED US</span>
         <h3>Customer Support</h3>
-        <p>Get friendly guidance to help you choose the right equipment with confidence.</p>
+        <p>
+          Get friendly guidance to help you choose the right equipment with confidence.
+        </p>
+
       </article>
 
+
       <article class="benefit">
+
         <span class="benefit-icon" aria-hidden="true">
           <svg viewBox="0 0 48 48">
             <path d="M39 20c0 11-15 24-15 24S9 31 9 20a15 15 0 1 1 30 0Z"/>
             <circle cx="24" cy="20" r="5"/>
-            <path d="M5 8h9M34 8h9M5 14h4M39 14h4"/>
           </svg>
         </span>
+
         <span class="benefit-kicker">COME SAY HELLO</span>
         <h3>Visit Our Shop</h3>
-        <p>Find us in Adenta, Ghana. We'd be happy to help you in person.</p>
+        <p>
+          Find us in Adenta, Ghana. We'd be happy to help you in person.
+        </p>
+
       </article>
+
     </section>
 
-    <section class="about-section" id="about">
-      <div class="about-content">
-        <span class="eyebrow">ABOUT DL SHOP</span>
-        <h2>For people who love capturing moments.</h2>
-        <p>DL SHOP provides quality cameras and lenses for photographers, videographers and content creators. We are committed to helping you find the equipment you need to bring your creative ideas to life.</p>
-        <a href="https://wa.me/233559426223" target="_blank" rel="noopener noreferrer" class="secondary-button">Talk to Us on WhatsApp</a>
-      </div>
-    </section>
 
+    <!-- CONTACT -->
     <section class="contact-section" id="contact">
+
       <span class="eyebrow">GET IN TOUCH</span>
+
       <h2>Let's help you find the right camera.</h2>
+
       <div class="contact-details">
         <p><strong>Phone:</strong> 055 942 6223</p>
         <p><strong>Location:</strong> Adenta, Ghana</p>
         <p><strong>Opening hours:</strong> 7:00 AM – 8:00 PM</p>
       </div>
-      <a href="https://wa.me/233559426223" target="_blank" rel="noopener noreferrer" class="primary-button">Contact Us on WhatsApp</a>
+
+      <a
+        href="https://wa.me/233559426223"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="primary-button"
+      >
+        Contact Us on WhatsApp
+      </a>
+
     </section>
+
   </main>
 
+
+  <!-- FOOTER: SOCIAL LINKS ABOVE COPYRIGHT, BOTH CENTRED -->
   <footer class="site-footer">
+
     <div class="footer-inner">
-      <p>© <span id="currentYear"></span> DL SHOP. All rights reserved.</p>
+
+      <nav class="footer-social" aria-label="DL SHOP social media">
+
+        <a
+          href="https://www.facebook.com/share/1RVnZdHjYF/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Facebook
+        </a>
+
+        <a
+          href="https://www.instagram.com/dl_shop_01/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@dl_shop01"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          TikTok
+        </a>
+
+      </nav>
+
+      <p class="copyright">
+        © <span id="currentYear"></span> DL SHOP. All rights reserved.
+      </p>
+
     </div>
+
   </footer>
 
+
+  <!-- SHOPPING CART -->
   <div class="cart-overlay" id="cartOverlay" hidden></div>
-  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
-    <div class="cart-header"><h2>Your Cart</h2><button id="closeCartButton" type="button" aria-label="Close cart">✕</button></div>
-    <div class="cart-items" id="cartItems"><p>Your cart is empty.</p></div>
-    <div class="cart-footer"><div class="cart-total"><span>Total</span><strong id="cartTotal">GH₵0.00</strong></div><button id="checkoutButton" class="primary-button" type="button" disabled>Proceed to Checkout</button></div>
+
+  <aside
+    class="cart-panel"
+    id="cartPanel"
+    aria-label="Shopping cart"
+    aria-hidden="true"
+  >
+
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="closeCartButton" type="button" aria-label="Close cart">
+        ✕
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">GH₵0.00</strong>
+      </div>
+
+      <button
+        id="checkoutButton"
+        class="primary-button"
+        type="button"
+        disabled
+      >
+        Proceed to Checkout
+      </button>
+
+    </div>
+
   </aside>
 
+
+  <!-- PRODUCT DETAILS MODAL -->
   <div class="modal-overlay" id="productModal" hidden>
-    <div class="product-modal-content"><button id="closeProductModal" type="button" aria-label="Close product details">✕</button><div id="productModalBody"></div></div>
+
+    <div class="product-modal-content">
+
+      <button
+        id="closeProductModal"
+        type="button"
+        aria-label="Close product details"
+      >
+        ✕
+      </button>
+
+      <div id="productModalBody"></div>
+
+    </div>
+
   </div>
 
+
+
+
+  <!-- CUSTOMER AUTHENTICATION MODAL -->
+  <div class="auth-overlay" id="customerAuthModal" hidden>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+
+      <button class="auth-close" id="authClose" type="button" aria-label="Close">
+        &times;
+      </button>
+
+      <div class="auth-brand">DL <span>SHOP</span></div>
+
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="auth-intro" id="authIntro">Sign in to your DL SHOP account.</p>
+
+      <div class="auth-tabs" id="authTabs">
+        <button type="button" data-auth-mode="signin" class="active">Sign In</button>
+        <button type="button" data-auth-mode="signup">Create Account</button>
+      </div>
+
+      <form id="customerAuthForm">
+        <div id="authNameWrap" hidden>
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" autocomplete="name" placeholder="Enter your full name">
+        </div>
+
+        <label for="authEmail">Email Address</label>
+        <input type="email" id="authEmail" autocomplete="email" placeholder="Enter your email" required>
+
+        <label for="authPassword">Password</label>
+        <input type="password" id="authPassword" autocomplete="current-password" placeholder="Enter your password" required>
+
+        <button class="primary-button auth-submit" id="authSubmit" type="submit">Sign In</button>
+      </form>
+
+      <button class="auth-forgot" id="authForgot" type="button">Forgot your password?</button>
+      <p class="auth-message" id="authMessage" aria-live="polite"></p>
+
+      <div class="auth-signed-in" id="authSignedIn" hidden>
+        <p>You are signed in as:</p>
+        <strong id="authUserEmail"></strong>
+        <button id="authSignOut" type="button" style="margin-top: 15px;">Sign Out</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- STOREFRONT JAVASCRIPT -->
   <script type="module" src="script.js"></script>
+  <script type="module" src="customer-auth.js"></script>
+
 </body>
 </html>

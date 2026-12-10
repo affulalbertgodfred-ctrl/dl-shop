@@ -1462,13 +1462,8 @@ body.auth-open {
 }
 
 
-/* ==================================================
-   DL SHOP MOBILE HEADER FIX
-   Row 1: menu / centred logo / cart
-   Row 2: Sign In / Create Account / Get in Touch
-   The existing Get in Touch link and wording stay intact.
-================================================== */
 
+/* DL SHOP MOBILE HEADER: keep the logo in its original top-row position */
 @media (max-width: 720px) {
   .header-inner {
     min-height: 0;
@@ -1481,10 +1476,12 @@ body.auth-open {
     align-items: center;
   }
 
+  /* Header actions become grid items without changing their HTML or behavior. */
   .header-actions {
     display: contents;
   }
 
+  /* Top row: menu, original centred logo, cart. */
   .menu-button {
     grid-column: 1;
     grid-row: 1;
@@ -1497,6 +1494,7 @@ body.auth-open {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
+    gap: 3px;
   }
 
   .logo.wordmark .wordmark-text {
@@ -1521,34 +1519,38 @@ body.auth-open {
     height: 25px;
   }
 
+  /* Bottom row: Sign In under menu, Create Account centred, Get in Touch under cart. */
   #signInButton {
     grid-column: 1;
     grid-row: 2;
+    justify-self: start;
   }
 
   #createAccountButton {
     grid-column: 2;
     grid-row: 2;
+    justify-self: center;
   }
 
   .contact-shortcut {
     grid-column: 3;
     grid-row: 2;
+    justify-self: end;
     display: inline-flex;
-    width: 100%;
+    width: auto;
     min-width: 0;
     min-height: 36px;
-    padding: 0 5px;
+    padding: 0 8px;
     gap: 4px;
     font-size: 9px;
   }
 
   .account-button {
-    width: 100%;
+    width: auto;
     max-width: none;
     min-width: 0;
     min-height: 36px;
-    padding: 5px 4px;
+    padding: 5px 8px;
     font-size: 9px;
     line-height: 1.15;
     white-space: nowrap;
@@ -1573,25 +1575,25 @@ body.auth-open {
 @media (max-width: 390px) {
   .header-inner {
     padding-inline: 8px;
-    column-gap: 5px;
+    column-gap: 4px;
   }
 
   .logo.wordmark .wordmark-text {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .logo.wordmark .wordmark-camera {
-    width: 25px;
+    width: 24px;
   }
 
   .account-button {
+    padding-inline: 5px;
     font-size: 8px;
-    padding-inline: 2px;
   }
 
   .contact-shortcut {
+    padding-inline: 5px;
     font-size: 8px;
-    padding-inline: 2px;
     gap: 3px;
   }
 

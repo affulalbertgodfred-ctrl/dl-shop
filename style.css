@@ -1663,3 +1663,16 @@ body.auth-open {
 .contact-shortcut:hover {
   background: #1B2A29;
 }
+
+
+
+/* Make the small camera mark clearly visible on the dark header. */
+.logo.wordmark .wordmark-camera path:first-child {
+  fill: #FFFFFF;
+}
+
+.logo.wordmark .wordmark-camera circle:nth-of-type(2) {
+  fill: #101B1B;
+  stroke: #A8F542;
+  stroke-width: 2;
+}

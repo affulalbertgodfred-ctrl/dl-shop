@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>DL SHOP | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ADMIN LOGIN -->
+  <main id="authPage" class="auth-page">
+    <section class="auth-card">
+      <a class="brand" href="../index.html">
+        DL<span>SHOP</span>
+      </a>
+
+      <div class="brand-caption">ADMINISTRATION PORTAL</div>
+
+      <div class="auth-heading">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Admin login</h1>
+        <p class="muted">Sign in to manage your online camera store.</p>
+      </div>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Enter your admin email" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" id="togglePassword">Show</button>
+        </div>
+
+        <button type="submit" id="loginButton" class="primary-button">
+          Sign in to dashboard
+        </button>
+
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ADMIN APPLICATION -->
+  <div id="adminApp" class="admin-app hidden">
+
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#">
+        DL<span>SHOP</span>
+      </a>
+
+      <p class="sidebar-label">MANAGEMENT</p>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="overview">Overview</button>
+        <button class="nav-item" data-page="products">Products</button>
+        <button class="nav-item" data-page="orders">Orders</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>Logged in as</p>
+        <strong id="sidebarEmail"></strong>
+        <button id="logoutButton" class="logout-button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DL SHOP MANAGEMENT</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="admin-badge">Administrator</div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="overviewPage" class="page-section">
+        <div class="welcome-banner">
+          <div>
+            <p>WELCOME TO YOUR STORE</p>
+            <h2>Manage your business with confidence.</h2>
+            <span>Everything happening in DL SHOP, in one place.</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <p>Total products</p>
+            <h2 id="totalProducts">0</h2>
+            <span>Products in your catalogue</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Total orders</p>
+            <h2 id="totalOrders">0</h2>
+            <span>Customer orders</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Revenue received</p>
+            <h2 id="totalRevenue">GH₵0.00</h2>
+            <span>Successfully paid orders</span>
+          </article>
+
+          <article class="stat-card">
+            <p>Low stock</p>
+            <h2 id="lowStock">0</h2>
+            <span>Products with 5 or fewer units</span>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Recent orders</h2>
+            <p>Your latest customer purchases.</p>
+          </div>
+          <button class="outline-button" data-page="orders">View all orders</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Order status</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="recentOrders">
+              <tr><td colspan="4">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="productsPage" class="page-section hidden">
+
+        <div class="section-heading">
+          <div>
+            <h2>Product catalogue</h2>
+            <p>Manage the cameras and accessories in your store.</p>
+          </div>
+          <button id="showProductForm" class="primary-button">+ Add product</button>
+        </div>
+
+        <div id="productFormCard" class="form-card hidden">
+          <h2 id="productFormTitle">Add new product</h2>
+
+          <form id="productForm">
+            <input type="hidden" id="productId">
+
+            <div class="form-grid">
+              <div>
+                <label for="productName">Product name *</label>
+                <input id="productName" required>
+              </div>
+
+              <div>
+                <label for="productBrand">Brand *</label>
+                <select id="productBrand" required>
+                  <option value="">Select brand</option>
+                  <option>Canon</option>
+                  <option>Sony</option>
+                  <option>Nikon</option>
+                  <option>Fujifilm</option>
+                  <option>Panasonic</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="productCategory">Category *</label>
+                <select id="productCategory" required>
+                  <option value="">Select category</option>
+                  <option>Cameras</option>
+                  <option>Lenses</option>
+                  <option>Accessories</option>
+                  <option>Lighting</option>
+                  <option>Audio</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="productPrice">Selling price (GHS) *</label>
+                <input id="productPrice" type="number" min="0" step="0.01" required>
+              </div>
+
+              <div>
+                <label for="productComparePrice">Previous price (GHS)</label>
+                <input id="productComparePrice" type="number" min="0" step="0.01">
+              </div>
+
+              <div>
+                <label for="productStock">Stock quantity *</label>
+                <input id="productStock" type="number" min="0" step="1" required>
+              </div>
+            </div>
+
+            <label for="productDescription">Product description</label>
+            <textarea id="productDescription" rows="5" placeholder="Describe the camera or lens..."></textarea>
+
+            <!-- PRODUCT PHOTOGRAPHS -->
+            <section class="image-upload-section">
+              <h3>Product photographs</h3>
+              <p>Upload multiple pictures of this product. JPG, PNG and WebP images are supported.</p>
+
+              <label for="productImages">Select product pictures</label>
+              <input
+                type="file"
+                id="productImages"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+              >
+
+              <p class="image-help">Maximum 5 MB per image.</p>
+
+              <div id="imagePreview" class="image-preview"></div>
+
+              <p id="imageMessage" class="message" role="status"></p>
+            </section>
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="productActive" checked>
+              Make product visible in the store
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" id="saveProductButton" class="primary-button">
+                Save product
+              </button>
+              <button type="button" id="cancelProductForm" class="outline-button">
+                Cancel
+              </button>
+            </div>
+
+            <p id="productMessage" class="message" role="status"></p>
+          </form>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <tr><td colspan="7">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="ordersPage" class="page-section hidden">
+        <div class="section-heading">
+          <div>
+            <h2>Customer orders</h2>
+            <p>Monitor and manage customer purchases.</p>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Fulfilment</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Order status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr><td colspan="7">Loading orders...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

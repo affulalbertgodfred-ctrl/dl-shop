@@ -1676,3 +1676,202 @@ body.auth-open {
   stroke: #A8F542;
   stroke-width: 2;
 }
+/* ==========================================
+   DL SHOP OFFICIAL BRAND COLOURS
+   Gold replaces the old lime-green accent.
+   ========================================== */
+
+:root {
+  --lime: #D9A62E;
+  --lime-dark: #B8861B;
+  --ink: #171717;
+}
+
+/* HEADER */
+.site-header {
+  background: #111111;
+  border-bottom-color: #292929;
+}
+
+.wordmark-shop {
+  color: #D9A62E;
+}
+
+.menu-button {
+  border-color: #D9A62E;
+}
+
+.menu-button:hover {
+  background: #292319;
+}
+
+.main-nav {
+  border-top-color: #D9A62E;
+}
+
+.main-nav a:hover {
+  color: #B8861B;
+}
+
+.account-button {
+  border-color: #D9A62E;
+}
+
+.account-button:hover {
+  border-color: #D9A62E;
+  background: #292319;
+}
+
+.create-account-button {
+  background: #D9A62E;
+  border-color: #D9A62E;
+  color: #111111;
+}
+
+.create-account-button:hover {
+  background: #E8BC50;
+  border-color: #E8BC50;
+}
+
+.contact-shortcut {
+  border-color: #D9A62E;
+}
+
+.contact-shortcut:hover {
+  background: #292319;
+}
+
+.cart-button span {
+  background: #D9A62E;
+  color: #111111;
+}
+
+/* GENERAL ACCENTS */
+.eyebrow,
+.product-category,
+.benefit-kicker {
+  color: #B8861B;
+}
+
+/* SEARCH AND FILTERS */
+.search-box input:focus,
+.filter-controls select:focus,
+#customerAuthForm input:focus {
+  border-color: #D9A62E;
+  box-shadow: 0 0 0 3px rgba(217,166,46,.16);
+}
+
+/* PRODUCT CARDS */
+.product-price {
+  color: #171717;
+}
+
+.product-stock {
+  color: #397A45;
+}
+
+.add-to-cart {
+  background: #D9A62E;
+  color: #111111;
+}
+
+.add-to-cart:hover {
+  background: #E8BC50;
+}
+
+.catalogue-section-count {
+  border-color: #D9A62E;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(
+    110deg,
+    #FAF7EF 0%,
+    #FFFFFF 80%
+  );
+}
+
+.hero h1 span {
+  color: #B8861B;
+}
+
+.primary-button {
+  background: #D9A62E;
+  color: #111111;
+}
+
+.primary-button:hover {
+  background: #E8BC50;
+}
+
+.secondary-button {
+  border-color: #B8861B;
+}
+
+.secondary-button:hover {
+  background: #FAF4E6;
+}
+
+/* BENEFITS */
+.benefits-section .benefit {
+  border-color: #E9DFC8;
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #FCF9F2 100%
+  );
+}
+
+.benefit-icon {
+  background: #F7EED9;
+  color: #A87918;
+}
+
+.benefit-kicker {
+  color: #A87918;
+}
+
+/* CONTACT */
+.contact-section {
+  background: #FAF7EF;
+}
+
+/* FOOTER */
+.footer-social a:hover {
+  color: #D9A62E;
+}
+
+/* PRODUCT GALLERY */
+.details-thumb.active,
+.dl-gallery-thumbnail.active {
+  border-color: #D9A62E;
+}
+
+/* CUSTOMER ACCOUNT */
+.auth-brand span {
+  color: #D9A62E;
+}
+
+.auth-tabs button.active {
+  border-bottom: 2px solid #D9A62E;
+}
+
+.auth-forgot {
+  color: #A87918;
+}
+
+.auth-signed-in {
+  background: #FAF7EF;
+}
+
+/* BLUE SUPPORTING ACCENT */
+.benefit:nth-child(2) .benefit-icon {
+  color: #0754A5;
+}
+
+/* SMALL ORANGE-RED HIGHLIGHT */
+.stock-tag.out {
+  color: #E65B32;
+}
+

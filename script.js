@@ -1,4 +1,3 @@
-
 import { supabase } from "./supabase-config.js";
 
 // ==========================================
@@ -201,51 +200,115 @@ async function resolveImageUrl(image) {
   return data?.signedUrl || "";
 }
 
-// Process images in small batches.
+// Resolve image URLs concurrently with a limit, instead of waiting
+// for one small batch to finish before starting the next one.
+async function resolveImagesInBatches(images, concurrency = 16) {
+  const output = new Array(images.length);
+  let nextIndex = 0;
 
-async function resolveImagesInBatches(
-  images,
-  batchSize = 6
-) {
-  const output = [];
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= images.length) return;
 
-  for (
-    let start = 0;
-    start < images.length;
-    start += batchSize
-  ) {
-    const batch = images.slice(
-      start,
-      start + batchSize
-    );
+      const image = images[index];
 
-    const resolved = await Promise.all(
-      batch.map(async image => {
-        try {
-          return {
-            ...image,
-            signedUrl: await resolveImageUrl(image)
-          };
+      try {
+        output[index] = {
+          ...image,
+          signedUrl: await resolveImageUrl(image)
+        };
+      } catch (error) {
+        console.warn(
+          "DL SHOP: image request failed.",
+          image.image_url,
+          error
+        );
 
-        } catch (error) {
-          console.warn(
-            "DL SHOP: image request failed.",
-            image.image_url,
-            error
-          );
-
-          return {
-            ...image,
-            signedUrl: ""
-          };
-        }
-      })
-    );
-
-    output.push(...resolved);
+        output[index] = {
+          ...image,
+          signedUrl: ""
+        };
+      }
+    }
   }
 
+  const workerCount = Math.min(
+    Math.max(1, concurrency),
+    images.length
+  );
+
+  await Promise.all(
+    Array.from({ length: workerCount }, () => worker())
+  );
+
   return output;
+}
+
+// ==========================================
+/* WELCOME CAMERA: reuse an existing Supabase product image. */
+// ==========================================
+
+function setHeroCameraGallery() {
+  const gallery = $("heroCameraGallery");
+  if (!gallery) return;
+
+  const cameraProducts = products.filter(product =>
+    normaliseCategory(product.category) === "camera" &&
+    product.mainImage
+  );
+
+  if (!cameraProducts.length) {
+    gallery.innerHTML =
+      '<p class="hero-camera-loading">Explore our camera collection</p>';
+    return;
+  }
+
+  // Prefer different brands first, then fill remaining spaces.
+  // The gallery displays up to three existing camera products.
+  const selected = [];
+  const usedBrands = new Set();
+
+  cameraProducts.forEach(product => {
+    const brand = String(
+      product.brand || product.name || "camera"
+    ).trim().toLowerCase();
+
+    if (!usedBrands.has(brand) && selected.length < 3) {
+      selected.push(product);
+      usedBrands.add(brand);
+    }
+  });
+
+  cameraProducts.forEach(product => {
+    if (
+      selected.length < 3 &&
+      !selected.some(item => String(item.id) === String(product.id))
+    ) {
+      selected.push(product);
+    }
+  });
+
+  gallery.innerHTML = selected.map((product, index) => `
+    <figure class="hero-camera-card hero-camera-card-${index + 1}">
+      <div class="hero-camera-photo">
+        <img
+          src="${escapeHTML(product.mainImage)}"
+          alt="${escapeHTML(product.name || "DL SHOP camera")}"
+          loading="${index === 0 ? "eager" : "lazy"}"
+          decoding="async"
+        >
+      </div>
+      <figcaption>${escapeHTML(product.name || "Featured camera")}</figcaption>
+    </figure>
+  `).join("");
+
+  gallery.querySelectorAll("img").forEach(image => {
+    image.addEventListener("error", () => {
+      const card = image.closest(".hero-camera-card");
+      if (card) card.remove();
+    }, { once: true });
+  });
 }
 
 // ==========================================
@@ -259,6 +322,8 @@ async function loadProducts() {
   el.productCount.textContent = "Loading products...";
 
   try {
+    // Fetch the product records first. Do not make customers wait for
+    // every product photo before showing the catalogue.
     const {
       data: productRows,
       error: productsError
@@ -271,47 +336,71 @@ async function loadProducts() {
     if (productsError) throw productsError;
 
     const activeProducts = productRows || [];
-    let imageRows = [];
 
-    if (activeProducts.length) {
-      const {
-        data,
-        error
-      } = await supabase
-        .from("product_images")
-        .select("*")
-        .order("display_order", { ascending: true });
+    // Render the catalogue immediately with image placeholders.
+    products = activeProducts.map(product => ({
+      ...product,
+      images: [],
+      mainImage: ""
+    }));
 
-      if (error) throw error;
+    reconcileCart();
+    filterProducts();
+    renderCart();
 
-      imageRows = data || [];
+    if (!activeProducts.length) {
+      setHeroCameraGallery();
+      return;
     }
 
-    const resolvedImages =
-      await resolveImagesInBatches(imageRows);
+    // Request only the fields needed by the storefront, and only images
+    // belonging to currently active products.
+    const productIds = activeProducts.map(product => product.id);
+
+    const {
+      data: imageRows,
+      error: imagesError
+    } = await supabase
+      .from("product_images")
+      .select("id, product_id, image_url, is_primary, display_order")
+      .in("product_id", productIds)
+      .order("display_order", { ascending: true });
+
+    if (imagesError) throw imagesError;
+
+    // Resolve image URLs concurrently with a safe concurrency limit.
+    const resolvedImages = await resolveImagesInBatches(
+      imageRows || [],
+      16
+    );
+
+    // Group images once, rather than filtering the full image list
+    // separately for every product.
+    const imagesByProduct = new Map();
+
+    resolvedImages.forEach(image => {
+      const key = String(image.product_id);
+
+      if (!imagesByProduct.has(key)) {
+        imagesByProduct.set(key, []);
+      }
+
+      imagesByProduct.get(key).push(image);
+    });
 
     products = activeProducts.map(product => {
-      const images = resolvedImages
-        .filter(image =>
-          image.product_id === product.id
-        )
-        .sort((a, b) => {
-          if (
-            Boolean(a.is_primary) !==
-            Boolean(b.is_primary)
-          ) {
-            return a.is_primary ? -1 : 1;
-          }
+      const images = imagesByProduct.get(String(product.id)) || [];
 
-          return (
-            Number(a.display_order || 0) -
-            Number(b.display_order || 0)
-          );
-        });
+      images.sort((a, b) => {
+        if (Boolean(a.is_primary) !== Boolean(b.is_primary)) {
+          return a.is_primary ? -1 : 1;
+        }
 
-      const usable = images.filter(
-        image => image.signedUrl
-      );
+        return Number(a.display_order || 0) -
+          Number(b.display_order || 0);
+      });
+
+      const usable = images.filter(image => image.signedUrl);
 
       return {
         ...product,
@@ -320,25 +409,27 @@ async function loadProducts() {
       };
     });
 
-    reconcileCart();
+    setHeroCameraGallery();
     filterProducts();
-    renderCart();
 
   } catch (error) {
-    console.error(
-      "DL SHOP: product loading failed.",
-      error
-    );
+    console.error("DL SHOP: product loading failed.", error);
 
-    el.productGrid.innerHTML = `
-      <div class="loading-message">
-        <h3>We couldn't load our products.</h3>
-        <p>Please refresh the page or try again later.</p>
-      </div>
-    `;
+    // If product rows were already rendered, keep them visible.
+    if (!products.length) {
+      el.productGrid.innerHTML = `
+        <div class="loading-message">
+          <h3>We couldn't load our products.</h3>
+          <p>Please refresh the page or try again later.</p>
+        </div>
+      `;
 
-    el.productCount.textContent =
-      "Unable to load products.";
+      el.productCount.textContent = "Unable to load products.";
+    } else {
+      // Product information is still usable even if image loading fails.
+      setHeroCameraGallery();
+      filterProducts();
+    }
   }
 }
 
@@ -1039,7 +1130,7 @@ function openProductDetails(productId) {
       }
 
       .dl-gallery-thumbnail.active {
-        border: 2px solid #A8F542;
+        border: 2px solid #D9A62E;
       }
 
       .dl-gallery-thumbnail img {
